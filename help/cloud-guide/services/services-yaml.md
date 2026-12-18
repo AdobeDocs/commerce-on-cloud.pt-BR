@@ -25,9 +25,9 @@ role_v2:
 topic_v2:
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-source-git-commit: 35ab85b64dabcaab652e3f0025b99bdcba81a080
+source-git-commit: 0cc9fc7a7e7c02d42104727aa3fb3dd4430f0888
 workflow-type: tm+mt
-source-wordcount: '1176'
+source-wordcount: '1229'
 ht-degree: 0%
 ---
 # Configurar serviços
@@ -63,13 +63,13 @@ A infraestrutura do Adobe Commerce na nuvem é compatível com os seguintes serv
 - [OpenSearch](opensearch.md)
 
 >[!NOTE]
->[Atualizar RabbitMQ sequencialmente entre as versões disponíveis](https://experienceleague.adobe.com/pt-br/docs/commerce-on-cloud/user-guide/configure/service/rabbitmq#upgrading-the-rabbitmq-service). Por exemplo, não atualize da 3.9 diretamente para a 4.1.
+>[Atualizar RabbitMQ sequencialmente entre as versões disponíveis](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/configure/service/rabbitmq#upgrading-the-rabbitmq-service). Por exemplo, não atualize da 3.9 diretamente para a 4.1.
 >
 >Para garantir que suas filas de mensagens personalizadas sejam recriadas no RabbitMQ depois da atualização para uma nova versão, acione uma implantação completa.
 
 ## Exibir versões e serviços configurados
 
-Você pode exibir exemplos de definições de serviço e valores de disco no arquivo de modelo atual [`services.yaml` &#x200B;](https://github.com/magento/magento-cloud/blob/master/.magento/services.yaml). As versões padrão e compatíveis do serviço dependem da versão do Adobe Commerce e do modelo de nuvem atual.
+Você pode exibir exemplos de definições de serviço e valores de disco no arquivo de modelo atual [`services.yaml` ](https://github.com/magento/magento-cloud/blob/master/.magento/services.yaml). As versões padrão e compatíveis do serviço dependem da versão do Adobe Commerce e do modelo de nuvem atual.
 
 O exemplo a seguir mostra definições de serviço no arquivo de configuração `services.yaml`:
 
@@ -209,7 +209,7 @@ Você pode recuperar os dados de configuração de todas as relações de servi�
 
 ## Versões de serviço
 
-As versões implantadas e testadas na infraestrutura em nuvem determinam a versão do serviço e o suporte à compatibilidade do Adobe Commerce na infraestrutura em nuvem, que às vezes diferem das versões compatíveis com implantações locais do Adobe Commerce. Consulte [Requisitos do sistema](https://experienceleague.adobe.com/pt-br/docs/commerce-operations/installation-guide/system-requirements) no guia _Instalação_ para obter uma lista de dependências de software de terceiros que a Adobe testou com versões específicas do Adobe Commerce e do Magento Open Source.
+As versões implantadas e testadas na infraestrutura em nuvem determinam a versão do serviço e o suporte à compatibilidade do Adobe Commerce na infraestrutura em nuvem, que às vezes diferem das versões compatíveis com implantações locais do Adobe Commerce. Consulte [Requisitos do sistema](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements) no guia _Instalação_ para obter uma lista de dependências de software de terceiros que a Adobe testou com versões específicas do Adobe Commerce e do Magento Open Source.
 
 ### Verificações de EOL de software
 
@@ -235,6 +235,10 @@ Não é possível fazer o downgrade da versão de serviço de um serviço instal
 ### Atualizar versão do serviço instalado
 
 Você pode atualizar a versão do serviço instalado atualizando a configuração do serviço no arquivo `services.yaml`.
+
+>[!IMPORTANT]
+>
+>No Adobe Commerce na infraestrutura em nuvem, não é possível atualizar o MariaDB diretamente da versão 10.4 para a 11.4. Atualize da 10.4 para 10.11 primeiro e, em seguida, da 10.11 para 11.4. Use `type: mysql:10.11` para a primeira atualização e `type: mysql:11.4` para a segunda. Aguarde a conclusão de cada implantação e [verifique a versão do serviço](#service-relationships) antes de prosseguir para a próxima atualização.
 
 1. Alterar o valor [`type`](#type) do serviço no arquivo `.magento/services.yaml`:
 
