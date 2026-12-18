@@ -25,9 +25,9 @@ role_v2:
 topic_v2:
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-source-git-commit: 35ab85b64dabcaab652e3f0025b99bdcba81a080
+source-git-commit: 0cc9fc7a7e7c02d42104727aa3fb3dd4430f0888
 workflow-type: tm+mt
-source-wordcount: '1176'
+source-wordcount: '1229'
 ht-degree: 0%
 ---
 # Configurar serviços
@@ -235,6 +235,10 @@ Não é possível fazer o downgrade da versão de serviço de um serviço instal
 ### Atualizar versão do serviço instalado
 
 Você pode atualizar a versão do serviço instalado atualizando a configuração do serviço no arquivo `services.yaml`.
+
+>[!IMPORTANT]
+>
+>No Adobe Commerce na infraestrutura em nuvem, não é possível atualizar o MariaDB diretamente da versão 10.4 para a 11.4. Atualize da 10.4 para 10.11 primeiro e, em seguida, da 10.11 para 11.4. Use `type: mysql:10.11` para a primeira atualização e `type: mysql:11.4` para a segunda. Aguarde a conclusão de cada implantação e [verifique a versão do serviço](#service-relationships) antes de prosseguir para a próxima atualização.
 
 1. Alterar o valor [`type`](#type) do serviço no arquivo `.magento/services.yaml`:
 
