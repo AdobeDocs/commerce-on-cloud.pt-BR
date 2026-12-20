@@ -94,7 +94,7 @@ Para permitir que o SendGrid envie emails transacionais em seu nome de ambientes
 
 >[!TIP]
 >
->Certifique-se de configurar os **[!UICONTROLSEndereços de email de armazenamento]** com o domínio adequado em **[!UICONTROL Stores > Configuration > General > Store Email Addresses]**. A autenticação de domínio é executada no endereço de email do remetente. Se a configuração padrão (`example.com`) estiver definida, o Sendgrid bloqueará os emails de `example.com`.
+>Certifique-se de configurar os **[!UICONTROL SEndereços de email de armazenamento]** com o domínio adequado em **[!UICONTROL Stores > Configuration > General > Store Email Addresses]**. A autenticação de domínio é executada no endereço de email do remetente. Se a configuração padrão (`example.com`) estiver definida, o Sendgrid bloqueará os emails de `example.com`.
 
 **Para habilitar a autenticação de domínio**:
 
