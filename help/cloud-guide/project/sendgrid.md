@@ -23,13 +23,11 @@ topic_v2:
     internal-label: Troubleshooting
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-source-git-commit: 52e52563cfe435f28ab153f737b537ebb476ab92
+source-git-commit: 4297fbcec0f27e1be271f3b8d2d5cd8bf130a180
 workflow-type: tm+mt
-source-wordcount: 1713
+source-wordcount: '1816'
 ht-degree: 0%
-
 ---
-
 # Serviço de email SendGrid
 
 O serviço de proxy SendGrid SMTP (Simple Mail Transfer Protocol) fornece autenticação de email de saída e serviços de monitoramento de reputação, incluindo suporte para:
@@ -40,11 +38,11 @@ O serviço de proxy SendGrid SMTP (Simple Mail Transfer Protocol) fornece autent
 * Registro de domínio personalizado (somente para Pro)
 * Integração automatizada para ambientes de integração Starter e Pro. Os ambientes de produção e de preparo profissionais exigem provisionamento e configuração manuais durante o processo de provisionamento de hardware do IaaS (Infrastructure as a Service, infraestrutura como serviço)
 
-O proxy SMTP SendGrid não se destina ao uso como um servidor de email de uso geral para receber emails de entrada ou para uso com campanhas de marketing por email. Se você planeja importar e enviar emails de boas-vindas para um grande número de clientes (por exemplo, 10.000 ou mais), divida a importação e o envio de email em vários dias. Essa prática ajuda a permanecer dentro dos limites diários de envio e protege a reputação do remetente.
+O proxy SMTP SendGrid não se destina ao uso como um servidor de email de uso geral para receber emails de entrada ou para uso com campanhas de marketing por email. Se você planeja importar e enviar emails de boas-vindas para um grande número de clientes (por exemplo, 10.000 ou mais), divida a importação e o envio de email em vários dias. Essa prática ajuda a manter os limites de envio diários e protege a reputação do remetente.
 
 >[!TIP]
 >
->Verifique se você configurou os endereços de email de armazenamento apropriados no Admin acessando Lojas > Configuração > Geral para evitar problemas com a capacidade de entrega e a verificação de domínio. Você deve desmarcar **[!UICONTROL Use Default]** e substituir os valores padrão por um domínio que você possua. Os serviços de email de domínio público/compartilhado, como gmail.com e outlook.com, não devem ser configurados como o endereço de email do remetente ao enviar emails pelo Sendgrid.
+>Para evitar problemas com a capacidade de entrega e a verificação de domínio, verifique a configuração do endereço de email de armazenamento no menu Admin (Lojas > Configuração > Geral). Desmarque **[!UICONTROL Use Default]** e substitua os valores padrão por um domínio que você possua. Os serviços de email públicos ou de domínio compartilhado, como gmail.com e outlook.com, não devem ser configurados como o endereço de email do remetente ao enviar emails pelo Sendgrid.
 
 ## Ativar ou desativar email
 
@@ -70,11 +68,11 @@ Se possível, inclua as seguintes informações na solicitação:
 * o período em questão (somente nos últimos 30 dias)
 * o assunto do email
 
-Para gerenciar melhor as configurações de entrega de email, use seu próprio [servidor SMTP ou provedor de serviços de entrega de email](https://experienceleague.adobe.com/pt-br/docs/commerce-admin/systems/communications/email-communications). Você também pode se inscrever em seu próprio serviço SendGrid para acompanhar de perto a pilha do Cloud Service.
+Para gerenciar suas configurações de entrega de email com mais eficiência, use seu próprio [servidor SMTP ou provedor de serviços de entrega de email](https://experienceleague.adobe.com/pt-br/docs/commerce-admin/systems/communications/email-communications). Para acompanhar a pilha do Cloud Service de perto, você também pode se inscrever para sua própria conta de serviço SendGrid.
 
 >[!IMPORTANT]
 >
->Se você usar sua própria conta do SendGrid, não receberá mais suporte ao SendGrid por meio do Adobe.
+>Se você usa sua própria conta do SendGrid, é necessário gerenciá-la de maneira independente e lidar com os problemas diretamente com o SendGrid, em vez de usar o Suporte do Adobe.
 >
 >Para habilitar seu serviço SendGrid proprietário ou atualizar uma Chave de API existente, [envie um tíquete de Suporte da Adobe Commerce](https://experienceleague.adobe.com/pt-br/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) e inclua a Chave de API da sua conta SendGrid.
 
@@ -92,16 +90,16 @@ O DKIM é uma tecnologia de autenticação de email que permite aos Provedores d
 
 ### Autenticação de remetente e domínio
 
-Para que o SendGrid envie emails transacionais em seu nome de ambientes de Produção Pro ou de Preparo, você deve definir as configurações de DNS para incluir as três entradas de DNS do subdomínio SendGrid. Cada conta SendGrid recebe um registro `TXT` exclusivo, usado para autenticar emails de saída.
+Para permitir que o SendGrid envie emails transacionais em seu nome de ambientes de Produção Pro ou de Preparo, defina as configurações de DNS para incluir as três entradas de DNS do subdomínio SendGrid. Cada conta SendGrid recebe um registro `TXT` exclusivo, usado para autenticar emails de saída.
 
 >[!TIP]
 >
->Certifique-se de configurar os **[!UICONTROL SEndereços de email de armazenamento]** com o domínio adequado em **[!UICONTROL Stores > Configuration > General > Store Email Addresses]**. A autenticação de domínio é executada no endereço de email do remetente. Se a configuração padrão (`example.com`) estiver definida, os emails de `example.com` serão bloqueados pelo Sendgrid.
+>Certifique-se de configurar os **[!UICONTROL SEndereços de email de armazenamento]** com o domínio adequado em **[!UICONTROL Stores > Configuration > General > Store Email Addresses]**. A autenticação de domínio é executada no endereço de email do remetente. Se a configuração padrão (`example.com`) estiver definida, o Sendgrid bloqueará os emails de `example.com`.
 
 **Para habilitar a autenticação de domínio**:
 
-1. Envie um [tíquete de suporte](https://experienceleague.adobe.com/pt-br/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) para solicitar a habilitação do DKIM para um domínio específico (**Ambientes de preparo e produção profissionais somente**).
-1. Atualize sua configuração de DNS com os registros `TXT` e `CNAME` fornecidos a você no tíquete de suporte.
+1. Para solicitar a habilitação do DKIM para um domínio específico (**ambientes de Preparo e Produção Pro somente**), envie um [tíquete de suporte](https://experienceleague.adobe.com/pt-br/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket).
+1. Em seguida, atualize sua configuração de DNS com os registros `TXT` e `CNAME` fornecidos a você no tíquete de suporte.
 
 **Exemplo de registro `TXT` com ID de conta**:
 
@@ -137,7 +135,7 @@ me12345.mydomain.com | TXT | v=spf1 include:sendgrid.net ~all
 m1._mydomain.com | TXT | k=rsa; t=s; p=<public-key>
 ```
 
-Após a configuração da autenticação de domínio, o SendGrid manipula automaticamente os registros SPF (Estrutura de Política de Segurança) e DKIM para você. Depois que SendGrid fornecer os registros `CNAME` para serem adicionados aos seus registros DNS, você poderá adicionar endereços IP dedicados e fazer outras atualizações de conta sem precisar gerenciar os registros SPF manualmente. Consulte [Segurança automatizada e sua assinatura do DKIM](https://docs.sendgrid.com/ui/account-and-settings/dkim-records#automated-security-and-your-dkim-signature).
+Após a configuração da autenticação de domínio, o SendGrid manipula automaticamente os registros SPF (Estrutura de Política de Segurança) e DKIM para você. Depois que SendGrid fornecer os registros `CNAME` para serem adicionados aos seus registros DNS, você poderá adicionar endereços IP dedicados e fazer outras atualizações de conta sem precisar gerenciar os registros SPF manualmente. Consulte [Segurança automatizada e sua assinatura do DKIM](https://www.twilio.com:443/docs/sendgrid/ui/account-and-settings/dkim-records#automated-security-and-your-dkim-signature).
 
 Para testar a configuração do DNS:
 
@@ -151,36 +149,40 @@ dig CNAME s2._domainkey.domain_name
 
 O limite de email transacional se refere ao número de mensagens de email transacionais que você pode enviar de ambientes Pro em um período específico, como 12.000 emails por mês de ambientes não relacionados à produção. O limite foi projetado para proteger contra o envio de spam e possíveis danos à reputação do email.
 
-Não há limites rígidos para o número de emails que podem ser enviados no ambiente de Produção, desde que a pontuação da Reputação do remetente seja superior a 95%. A reputação é afetada pelo número de emails devolvidos ou rejeitados e se os registros de spam baseados em DNS sinalizaram seu domínio como uma possível fonte de spam. Consulte [Emails não enviados quando os créditos do SendGrid forem excedidos no Adobe Commerce](https://experienceleague.adobe.com/pt-br/docs/experience-cloud-kcs/kbarticles/ka-25701) na _Base de Dados de Conhecimento de Suporte da Commerce_.
+Não há limites rígidos para o número de emails que podem ser enviados no ambiente de Produção, desde que a pontuação de reputação do envio de email seja de 95% ou superior. O número de emails devolvidos ou rejeitados e se os registros de spam baseados em DNS sinalizaram seu domínio como uma possível fonte de spam afetam a pontuação. Consulte [Emails não enviados quando os créditos do SendGrid forem excedidos no Adobe Commerce](https://experienceleague.adobe.com/pt-br/docs/experience-cloud-kcs/kbarticles/ka-25701) na _Base de Dados de Conhecimento de Suporte da Commerce_.
+
+Cada nó da Web grava somente os emails enviados desse nó em seu próprio arquivo `/var/log/mail.log`. O arquivo não é agregado entre nós e não pode ser exportado para o New Relic, portanto, você deve verificar o arquivo `mail.log` diretamente em cada nó da Web.
 
 **Para verificar se o máximo de créditos foi excedido**:
 
 1. Na estação de trabalho local, altere para o diretório do projeto.
 
-1. Use o SSH para fazer logon no ambiente remoto.
+1. Use SSH para se conectar a cada nó da Web no ambiente.
+
+   Use o comando a seguir para listar o URL SSH de cada nó e, em seguida, conecte-se a cada nó. Você também pode usar a opção `--instance` para selecionar um nó específico. Consulte [`environment:ssh`](https://experienceleague.adobe.com/pt-br/docs/commerce-on-cloud/user-guide/dev-tools/cloud-cli/cloud-cli-reference#environmentssh) na referência à CLI da nuvem.
 
    ```bash
-   magento-cloud ssh
+   magento-cloud ssh --all
    ```
 
-1. Verifique `/var/log/mail.log` por `authentication failed : Maxium credits exceeded` entradas.
+1. Em cada nó da Web, verifique se há `authentication failed : Maximum credits exceeded` entradas no arquivo `/var/log/mail.log`.
 
-   Se você vir quaisquer entradas de log `authentication failed` e a **Idoneidade de envio de email** for de no mínimo 95, você pode [Enviar um tíquete de Suporte da Adobe Commerce](https://experienceleague.adobe.com/pt-br/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) para solicitar um aumento de alocação de crédito.
+   Se você vir quaisquer `authentication failed` entradas de log e a pontuação de reputação do envio de email for de 95% ou superior, [envie um tíquete de Suporte da Adobe Commerce](https://experienceleague.adobe.com/pt-br/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#support-case) para solicitar um aumento de alocação de crédito.
 
->[!NOTE]
+>[!IMPORTANT]
 >
->O arquivo `var/log/mail.log` é um *log em execução*. À medida que novas entradas são adicionadas, as entradas mais antigas são removidas do arquivo ao longo do tempo. Somente a atividade de log mais recente está disponível no log. As entradas de log mais antigas não são arquivadas ou retidas depois de removidas do mail.log.
+>O arquivo `/var/log/mail.log` é um *log em execução* que não contém as últimas 24 horas de atividade de email. À medida que novas entradas são adicionadas, as entradas mais antigas são removidas do arquivo e não são arquivadas ou retidas. Verifique o arquivo `mail.log` em cada nó da Web assim que alguém relatar um email ausente ou não entregue. Não é possível exportar o arquivo `mail.log` para o New Relic.
 
 ### Reputação de envio de email
 
-Uma reputação de envio de email é uma pontuação atribuída por um provedor de serviços de Internet (ISP) a uma empresa que envia mensagens de email. Quanto maior a pontuação, mais provável um ISP entregará mensagens na caixa de entrada de um recipient. Se a pontuação cair abaixo de um determinado nível, o ISP poderá rotear mensagens para a pasta de spam dos recipients ou até mesmo rejeitar mensagens completamente. A pontuação de reputação é determinada por vários fatores, como uma média de 30 dias de classificação de seus endereços IP em relação a outros endereços IP e taxa de reclamação de spam. Consulte [8 Maneiras de Verificar a Reputação do Envio de Emails](https://sendgrid.com/en-us/blog/5-ways-check-sending-reputation).
+Uma reputação de envio de email é uma pontuação atribuída por um provedor de serviços de Internet (ISP) a uma empresa que envia mensagens de email. Quanto maior a pontuação, mais provável um ISP entregará mensagens na caixa de entrada de um recipient. Se a pontuação cair abaixo de um determinado nível, o ISP poderá rotear mensagens para a pasta de spam dos recipients ou rejeitar mensagens completamente. Vários fatores, como uma média de 30 dias de classificação de seus endereços IP em relação a outros endereços IP e a taxa de reclamação de spam, determinam a pontuação de reputação. Consulte [8 Maneiras de Verificar a Reputação do Envio de Emails](https://www.twilio.com/en-us/blog/insights/5-ways-check-sending-reputation).
 
 ### Listas de supressão de email
 
-Uma lista de supressão de email é uma lista de recipients para os quais os emails não devem ser enviados se isso prejudicar sua reputação de envio e as taxas de delivery. Ela é exigida pela CAN-SPAM Act para garantir que os remetentes de email tenham um método de recusa de recipients que cancelaram a inscrição ou marcaram o email como spam. A lista de supressão também coleta emails que são rejeitados, bloqueados ou inválidos.
+Uma lista de supressão de email bloqueia a entrega para endereços listados, ajudando a proteger a reputação e a capacidade de entrega do remetente. O SendGrid aplica a lista ao enviar emails de saída, mas não valida nem restringe domínios de destinatários durante o registro do cliente. O Adobe Commerce não tem um recurso integrado para impedir que os clientes criem contas com endereços de email de domínios específicos, portanto, a validação personalizada é necessária no processo de registro.
 
-Para evitar que emails sejam enviados para a pasta de spam, siga o artigo de práticas recomendadas do Sendgrid, [Por que Meus Emails Estão Indo para o Spam?](https://sendgrid.com/en-us/blog/10-tips-to-keep-email-out-of-the-spam-folder).
+Para evitar que emails sejam enviados para a pasta de spam, siga o artigo de práticas recomendadas do Sendgrid, [Por que Meus Emails Estão Indo para o Spam?](https://www.twilio.com/en-us/blog/insights/10-tips-to-keep-email-out-of-the-spam-folder).
 
-Se alguns destinatários não estiverem recebendo seus emails, você poderá [Enviar um tíquete de Suporte da Adobe Commerce](https://experienceleague.adobe.com/pt-br/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) para solicitar uma revisão das listas de supressão e remover os destinatários, se necessário.
+Se alguns destinatários não estiverem recebendo seus emails, você poderá [Enviar um tíquete de Suporte da Adobe Commerce](https://experienceleague.adobe.com/pt-br/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) para solicitar uma revisão das listas de supressão e remover destinatários, se necessário.
 
-Para obter mais detalhes, consulte [O que é uma Lista de Supressão?](https://sendgrid.com/en-us/blog/what-is-a-suppression-list)
+Para obter mais detalhes, consulte [O que é uma Lista de Supressão?](https://www.twilio.com/en-us/blog/insights/what-is-a-suppression-list)

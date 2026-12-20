@@ -22,13 +22,11 @@ topic_v2:
     internal-label: Troubleshooting
   - id: cdd65e7e-8839-44a2-bc21-0e03623b5dd1
     internal-label: Optimization
-source-git-commit: 50c653aa6f78056f3fa8fe300fd224693a4460b0
+source-git-commit: 255d7af6644aa5fbcba2109a08e82656896609c1
 workflow-type: tm+mt
-source-wordcount: 1371
+source-wordcount: '1432'
 ht-degree: 0%
-
 ---
-
 # Exibir e gerenciar logs
 
 Os logs do Adobe Commerce em projetos de infraestrutura em nuvem são úteis para solucionar problemas relacionados à [criação e implantação de ganchos](../application/hooks-property.md), aos serviços em nuvem e ao aplicativo do Adobe Commerce.
@@ -83,6 +81,10 @@ magento-cloud ssh -e <environment-ID> "find /var/log -name '*.gz' -exec zgrep '4
 #### Método 3: usar o New Relic (ambientes Pro)
 
 Para ambientes de produção e preparo profissionais, use logs do New Relic para procurar registros de erro específicos. Para obter detalhes, consulte [gerenciamento de logs do New Relic](../monitor/log-management.md).
+
+>[!NOTE]
+>
+>O arquivo `/var/log/mail.log` não foi exportado para o New Relic. Para verificar problemas de entrega de email, consulte o [Serviço de email SendGrid](../project/sendgrid.md#transactional-email-threshold) e verifique o arquivo `mail.log` diretamente em cada nó da Web.
 
 ### Exibir logs de ambiente remoto
 
@@ -298,7 +300,7 @@ Como cada serviço é executado em um contêiner separado, os logs do serviço n
 - **Log lento do MySQL**: `/var/log/mysql/mysql-slow.log`
 - **Log de RabbitMQ**: `/var/log/rabbitmq/rabbit@host1.log`
 
-Os logs de serviço são arquivados e salvos por períodos diferentes, dependendo do tipo de log. Por exemplo, os registros MySQL têm o tempo de vida mais curto, removido após sete dias.
+Os logs de serviço são arquivados e salvos por períodos diferentes, dependendo do tipo de log. Por exemplo, os registros MySQL têm o tempo de vida mais curto, removido após sete dias. A exceção é o registro de email, que é um registro em execução. As entradas mais antigas são removidas e não arquivadas, e cada `mail.log` do nó da Web contém somente os emails enviados desse nó. Consulte [Serviço de email do SendGrid](../project/sendgrid.md#transactional-email-threshold).
 
 >[!TIP]
 >
