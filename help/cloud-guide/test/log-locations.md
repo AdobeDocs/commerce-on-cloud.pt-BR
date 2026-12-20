@@ -22,13 +22,11 @@ topic_v2:
     internal-label: Troubleshooting
   - id: cdd65e7e-8839-44a2-bc21-0e03623b5dd1
     internal-label: Optimization
-source-git-commit: 50c653aa6f78056f3fa8fe300fd224693a4460b0
+source-git-commit: 255d7af6644aa5fbcba2109a08e82656896609c1
 workflow-type: tm+mt
-source-wordcount: 1371
+source-wordcount: '1432'
 ht-degree: 0%
-
 ---
-
 # Exibir e gerenciar logs
 
 Os logs do Adobe Commerce em projetos de infraestrutura em nuvem são úteis para solucionar problemas relacionados à [criação e implantação de ganchos](../application/hooks-property.md), aos serviços em nuvem e ao aplicativo do Adobe Commerce.
@@ -84,6 +82,10 @@ magento-cloud ssh -e <environment-ID> "find /var/log -name '*.gz' -exec zgrep '4
 
 Para ambientes de produção e preparo profissionais, use logs do New Relic para procurar registros de erro específicos. Para obter detalhes, consulte [gerenciamento de logs do New Relic](../monitor/log-management.md).
 
+>[!NOTE]
+>
+>O arquivo `/var/log/mail.log` não foi exportado para o New Relic. Para verificar problemas de entrega de email, consulte o [Serviço de email SendGrid](../project/sendgrid.md#transactional-email-threshold) e verifique o arquivo `mail.log` diretamente em cada nó da Web.
+
 ### Exibir logs de ambiente remoto
 
 A maioria dos registros inclui eventos que ocorrem no ambiente remoto. Para o Pro, há vários nós e cada nó tem registros exclusivos. Use o seguinte para ver uma lista de todos os hosts:
@@ -128,7 +130,7 @@ ssh 1.ent-project-environment-id@ssh.region.magento.cloud "cat var/log/cron.log"
 >
 >Para ambientes Pro Staging e Pro Production, a rotação, compactação e remoção automáticas do registro são ativadas para arquivos de registro com um nome de arquivo fixo. Cada tipo de arquivo de log tem um padrão rotativo e uma duração.
 >Detalhes completos sobre a rotação de logs e a duração de logs compactados do ambiente podem ser encontrados em: `/etc/logrotate.conf` e `/etc/logrotate.d/<various>`.
->Para ambientes de Pro Staging e Pro Production, você deve [enviar um tíquete de Suporte da Adobe Commerce](https://experienceleague.adobe.com/pt-br/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) para solicitar alterações na configuração de rotação do log.
+>Para ambientes de Pro Staging e Pro Production, você deve [enviar um tíquete de Suporte da Adobe Commerce](https://experienceleague.adobe.com/en/docs/support-resources/adobe-support-tools-guide/adobe-commerce-support/adobe-commerce-help-center-user-guide#submit-ticket) para solicitar alterações na configuração de rotação do log.
 
 >[!TIP]
 >
@@ -239,7 +241,7 @@ title: The configured state is not ideal
 type: warning
 ```
 
-A maioria das mensagens de erro contém uma descrição e uma ação sugerida. Use a [Referência da mensagem de erro para ECE-Tools](../dev-tools/error-reference.md) para consultar o código de erro para obter mais orientações. Para obter mais orientações, use a [Solução de problemas de implantação do Adobe Commerce](https://experienceleague.adobe.com/pt-br/docs/experience-cloud-kcs/kbarticles/ka-29640).
+A maioria das mensagens de erro contém uma descrição e uma ação sugerida. Use a [Referência da mensagem de erro para ECE-Tools](../dev-tools/error-reference.md) para consultar o código de erro para obter mais orientações. Para obter mais orientações, use a [Solução de problemas de implantação do Adobe Commerce](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-29640).
 
 ## Logs do aplicativo
 
@@ -277,7 +279,7 @@ Os logs do aplicativo são compactados e arquivados uma vez por dia e mantidos p
 
 Os arquivos de log arquivados são sempre armazenados no diretório onde o arquivo original estava localizado antes da compactação.
 
-Você pode [enviar um tíquete de suporte](https://experienceleague.adobe.com/home?lang=pt-BR&support-tab=home#support) para solicitar alterações no período de retenção do log ou na configuração de logrotate. Você pode aumentar o período de retenção até um máximo de 365 dias, reduzi-lo para conservar a cota de armazenamento ou adicionar outros caminhos de log à configuração de logrotate. Essas alterações estão disponíveis para clusters Pro de armazenamento temporário e produção.
+Você pode [enviar um tíquete de suporte](https://experienceleague.adobe.com/home?support-tab=home#support) para solicitar alterações no período de retenção do log ou na configuração de logrotate. Você pode aumentar o período de retenção até um máximo de 365 dias, reduzi-lo para conservar a cota de armazenamento ou adicionar outros caminhos de log à configuração de logrotate. Essas alterações estão disponíveis para clusters Pro de armazenamento temporário e produção.
 
 Por exemplo, se você criar um caminho personalizado para armazenar logs no diretório `var/log/mymodule`, poderá solicitar a rotação de logs para esse caminho. No entanto, a infraestrutura atual requer nomes de arquivos consistentes para que o Adobe configure a rotação de logs adequadamente. A Adobe recomenda manter os nomes de log consistentes para evitar problemas de configuração.
 
@@ -298,7 +300,7 @@ Como cada serviço é executado em um contêiner separado, os logs do serviço n
 - **Log lento do MySQL**: `/var/log/mysql/mysql-slow.log`
 - **Log de RabbitMQ**: `/var/log/rabbitmq/rabbit@host1.log`
 
-Os logs de serviço são arquivados e salvos por períodos diferentes, dependendo do tipo de log. Por exemplo, os registros MySQL têm o tempo de vida mais curto, removido após sete dias.
+Os logs de serviço são arquivados e salvos por períodos diferentes, dependendo do tipo de log. Por exemplo, os registros MySQL têm o tempo de vida mais curto, removido após sete dias. A exceção é o registro de email, que é um registro em execução. As entradas mais antigas são removidas e não arquivadas, e cada `mail.log` do nó da Web contém somente os emails enviados desse nó. Consulte [Serviço de email do SendGrid](../project/sendgrid.md#transactional-email-threshold).
 
 >[!TIP]
 >
