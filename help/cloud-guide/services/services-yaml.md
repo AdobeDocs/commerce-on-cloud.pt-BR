@@ -3,7 +3,7 @@ title: Configurar serviços
 description: Saiba como configurar serviços usados pelo Adobe Commerce na infraestrutura em nuvem, como MySQL, Redis e Elasticsearch.
 feature: Cloud, Configuration, Services
 exl-id: ddf44b7c-e4ae-48f0-97a9-a219e6012492
-last-update: 2026-09-01
+last-update: 2026-12-18
 TQID: 'https://experienceleague.adobe.com/qvCjqNc8E9QGme-zM42vMg-kb1WjwTlWUqjbm-NI2bg'
 product_v2:
   - id: eadea719-cf89-469b-a6fd-a236a7138047
@@ -25,7 +25,7 @@ role_v2:
 topic_v2:
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-source-git-commit: 0cc9fc7a7e7c02d42104727aa3fb3dd4430f0888
+source-git-commit: 5899f3acffb528dfe4444835cfa1c53e82eb1271
 workflow-type: tm+mt
 source-wordcount: '1229'
 ht-degree: 0%

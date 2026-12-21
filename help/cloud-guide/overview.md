@@ -24,8 +24,8 @@ role_v2:
 topic_v2:
   - id: d095671a-1355-40aa-8b5f-06c33c68080b
     internal-label: Security
-last-update: 2026-12-11
-source-git-commit: 717693a1835c7ac4b4901bfdca6151dd9c5e8512
+last-update: 2026-12-18
+source-git-commit: 5899f3acffb528dfe4444835cfa1c53e82eb1271
 workflow-type: tm+mt
 source-wordcount: '356'
 ht-degree: 0%
